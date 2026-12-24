@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+
+# Keep QQ's relative writes out of the directory it was launched from.
+workdir=${HOME:?HOME must be set}/.config/QQ
+mkdir -p -m 700 -- "$workdir"
+cd -- "$workdir"
+exec "${QQ_BIN:-qq}" "$@"
