@@ -28,17 +28,18 @@ Quit any already-running QQ tray/background instance before switching launchers.
 
 ## Nix
 
-Build a wrapper around the packaged QQ derivation:
+With `<nixpkgs>` configured in `NIX_PATH`, build and run the wrapper around `pkgs.qq`:
 
 ```sh
-nix-build default.nix --argstr qq "$(command -v qq)"
+nix-build ./default.nix
+./result/bin/qq
 ```
 
 Or import the expression with a Nix package value:
 
 ```nix
 let
-  qqWorkdir = pkgs.callPackage ./default.nix { qq = pkgs.qq; };
+  qqWorkdir = import ./default.nix { inherit pkgs; };
 in
 {
   environment.systemPackages = [ qqWorkdir ];
